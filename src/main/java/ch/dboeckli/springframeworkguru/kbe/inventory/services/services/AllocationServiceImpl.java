@@ -26,13 +26,12 @@ public class AllocationServiceImpl implements AllocationService {
         AtomicInteger totalAllocated = new AtomicInteger();
 
         beerOrderDto.getBeerOrderLines().forEach(beerOrderLine -> {
-            if ((((beerOrderLine.getOrderQuantity() != null ? beerOrderLine.getOrderQuantity() : 0)
-                    - (beerOrderLine.getQuantityAllocated() != null ? beerOrderLine.getQuantityAllocated() : 0)) > 0)) {
+            if ((quantityOrZero(beerOrderLine.getOrderQuantity())
+                    - quantityOrZero(beerOrderLine.getQuantityAllocated())) > 0) {
                 allocateBeerOrderLine(beerOrderLine);
             }
-            totalOrdered.set(totalOrdered.get() + beerOrderLine.getOrderQuantity());
-            totalAllocated.set(totalAllocated.get()
-                    + (beerOrderLine.getQuantityAllocated() != null ? beerOrderLine.getQuantityAllocated() : 0));
+            totalOrdered.set(totalOrdered.get() + quantityOrZero(beerOrderLine.getOrderQuantity()));
+            totalAllocated.set(totalAllocated.get() + quantityOrZero(beerOrderLine.getQuantityAllocated()));
         });
 
         log.info("Total Ordered: " + totalOrdered.get() + " Total Allocated: " + totalAllocated.get());
@@ -44,10 +43,9 @@ public class AllocationServiceImpl implements AllocationService {
         List<BeerInventory> beerInventoryList = beerInventoryRepository.findAllByUpc(beerOrderLine.getUpc());
 
         beerInventoryList.forEach(beerInventory -> {
-            int inventory = (beerInventory.getQuantityOnHand() == null) ? 0 : beerInventory.getQuantityOnHand();
-            int orderQty = (beerOrderLine.getOrderQuantity() == null) ? 0 : beerOrderLine.getOrderQuantity();
-            int allocatedQty = (beerOrderLine.getQuantityAllocated() == null) ? 0
-                    : beerOrderLine.getQuantityAllocated();
+            int inventory = quantityOrZero(beerInventory.getQuantityOnHand());
+            int orderQty = quantityOrZero(beerOrderLine.getOrderQuantity());
+            int allocatedQty = quantityOrZero(beerOrderLine.getQuantityAllocated());
             int qtyToAllocate = orderQty - allocatedQty;
 
             if (inventory >= qtyToAllocate) { // full allocation
@@ -65,6 +63,10 @@ public class AllocationServiceImpl implements AllocationService {
             }
         });
 
+    }
+
+    private static int quantityOrZero(Integer quantity) {
+        return quantity != null ? quantity : 0;
     }
 
 }

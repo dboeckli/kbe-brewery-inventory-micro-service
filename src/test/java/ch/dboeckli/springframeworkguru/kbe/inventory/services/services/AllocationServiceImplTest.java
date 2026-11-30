@@ -132,6 +132,35 @@ class AllocationServiceImplTest {
     }
 
     @Test
+    void allocateOrder_nullInventoryQuantity_isTreatedAsZero() {
+        String upc = "0631234200036";
+        BeerInventory inventory = BeerInventory.builder().upc(upc).quantityOnHand(null).build();
+        given(beerInventoryRepository.findAllByUpc(upc)).willReturn(List.of(inventory));
+
+        BeerOrderDto order = orderWith(upc, 5, 0);
+        boolean result = allocationService.allocateOrder(order);
+
+        assertFalse(result);
+        assertEquals(0, order.getBeerOrderLines().getFirst().getQuantityAllocated());
+        verify(beerInventoryRepository, never()).save(any(BeerInventory.class));
+        verify(beerInventoryRepository, never()).delete(any(BeerInventory.class));
+    }
+
+    @Test
+    void allocateOrder_alreadyFullyAllocated_skipsAllocationAndReturnsTrue() {
+        String upc = "0631234200036";
+
+        BeerOrderDto order = orderWith(upc, 5, 5);
+        boolean result = allocationService.allocateOrder(order);
+
+        assertTrue(result);
+        assertEquals(5, order.getBeerOrderLines().getFirst().getQuantityAllocated());
+        verify(beerInventoryRepository, never()).findAllByUpc(any());
+        verify(beerInventoryRepository, never()).save(any(BeerInventory.class));
+        verify(beerInventoryRepository, never()).delete(any(BeerInventory.class));
+    }
+
+    @Test
     void allocateOrder_multipleOrderLines_returnsFalseWhenNotFullyAllocated() {
         String upc1 = "0631234200036";
         String upc2 = "0631234300019";

@@ -88,14 +88,14 @@ class BeerInventoryTest {
     void equals_returnsFalseWhenComparedWithNullDirectly() {
         BeerInventory inventory = new BeerInventory();
 
-        assertFalse(inventory.equals(null));
+        assertNotEquals(inventory, null);
     }
 
     @Test
     void equals_returnsFalseForDifferentObjectType() {
         BeerInventory inventory = new BeerInventory();
 
-        assertFalse(inventory.equals("not-a-beer-inventory"));
+        assertNotEquals(inventory, "not-a-beer-inventory");
     }
 
     @Test

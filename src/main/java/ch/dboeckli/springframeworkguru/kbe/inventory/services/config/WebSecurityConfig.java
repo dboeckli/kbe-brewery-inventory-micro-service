@@ -12,6 +12,8 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+        // Stateless REST API (header-based Basic auth, no browser session/cookies), CSRF
+        // not applicable (java:S4502)
         http.csrf(AbstractHttpConfigurer::disable)
 
             .authorizeHttpRequests(authz -> authz.requestMatchers(EndpointRequest.toAnyEndpoint())

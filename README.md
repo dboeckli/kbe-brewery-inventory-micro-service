@@ -1,5 +1,13 @@
 # SFG Beer Works - Brewery Inventory Microservice
 
+[![Maven Build](https://github.com/dboeckli/kbe-brewery-inventory-micro-service/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/kbe-brewery-inventory-micro-service/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_kbe-brewery-inventory-micro-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_kbe-brewery-inventory-micro-service)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_kbe-brewery-inventory-micro-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_kbe-brewery-inventory-micro-service)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_kbe-brewery-inventory-micro-service&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_kbe-brewery-inventory-micro-service)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_kbe-brewery-inventory-micro-service&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_kbe-brewery-inventory-micro-service)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_kbe-brewery-inventory-micro-service&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_kbe-brewery-inventory-micro-service)
+
 This project is the inventory microservice of the KBE brewery: a Spring Boot 4 (Spring Framework 6, Java 25)
 REST API (Spring Web MVC) for beer inventory, backed by MySQL (JPA) and Artemis (JMS), and consumed by the
 beer service (`kbe-brewery-beer-micro-service`). It is deployed via Docker Compose (local) and Kubernetes (Helm).
@@ -150,7 +158,7 @@ repo, starts opencode, and connects the IntelliJ MCP server.
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -188,3 +196,8 @@ Contributions to improve this template are welcome. Please follow the standard G
 3. Commit your changes
 4. Push to the branch
 5. Create a new Pull Request
+
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
